@@ -489,3 +489,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
   showProject(0);
 });
+
+
+/* ========================================
+   BACK TO TOP BUTTON
+======================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  const backToTop = document.createElement("button");
+  backToTop.type = "button";
+  backToTop.className = "back-to-top";
+  backToTop.setAttribute("aria-label", "Retourner en haut de la page");
+  backToTop.setAttribute("title", "Retour en haut");
+  backToTop.innerHTML = '<i class="fa-solid fa-arrow-up" aria-hidden="true"></i>';
+  document.body.appendChild(backToTop);
+
+  const toggleBackToTop = () => {
+    backToTop.classList.toggle("is-visible", window.scrollY > 350);
+  };
+
+  window.addEventListener("scroll", toggleBackToTop, { passive: true });
+  toggleBackToTop();
+
+  backToTop.addEventListener("click", () => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  });
+});
