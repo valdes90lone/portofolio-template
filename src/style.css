@@ -4388,9 +4388,62 @@ p{font-size:var(--body-size);line-height:1.7}
 }
 
 
-/* Titres : accent vert cohérent sur l'ensemble du portfolio. */
+/* Hiérarchie typographique inspirée de la maquette 2 :
+   titres majoritairement blancs, mots-clés et repères en vert. */
 body :is(h1, h2, h3, h4, h5, h6) {
-  color: var(--lime) !important;
+  color: #f7f8f5 !important;
+}
+
+/* Les mots mis en évidence reprennent le vert citron de la marque. */
+body :is(h1, h2, h3, h4, h5, h6) > span,
+body :is(h1, h2, h3, h4, h5, h6) span:not(.no-accent) {
+  color: #d5ff32 !important;
+}
+
+/* Titres des cartes : conserver un contraste adapté à leur fond. */
+#services .service-tile h3,
+#process .process-step-copy h3 {
+  color: #c5f28e !important;
+}
+#services .service-tile--featured h3 {
+  color: #14351f !important;
+}
+#services .services-board__intro h3 {
+  color: #f7f8f5 !important;
+}
+#services .services-board__intro h3 em {
+  color: #a8d88e !important;
+}
+
+/* Les repères de chaque section forment un fil conducteur vert. */
+.section-kicker,
+.pricing-eyebrow,
+.testimonials-eyebrow,
+#faq > div > div:first-child > span:first-child,
+#contact > div > div:first-child > span:first-child,
+.footer-heading {
+  color: #c5f28e !important;
+}
+
+/* Les titres de sections restent lisibles sur les fonds sombres. */
+.expertise-title,
+.services-title,
+.pricing-title,
+.process-heading h2,
+.projects-title,
+.testimonials-heading h2,
+#faq h2,
+#contact h2 {
+  color: #f7f8f5 !important;
+}
+.expertise-title span,
+.services-title span,
+.pricing-title span,
+.process-heading h2 span,
+.projects-title span,
+.testimonials-heading h2 span,
+#contact h2 span {
+  color: #d5ff32 !important;
 }
 
 /* Les titres des cartes vert clair restent vert foncé pour le contraste. */
