@@ -4575,3 +4575,30 @@ body :is(h1, h2, h3, h4, h5, h6) span:not(.no-accent) {
   border-color: rgba(210, 255, 185, .45) !important;
   color: #102417 !important;
 }
+
+
+/* Services: keep "MES SERVICES" centered on a single line. */
+#services .services-heading {
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+}
+
+#services .services-title {
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  white-space: nowrap;
+  text-align: center;
+}
+
+#services .services-title span {
+  display: inline;
+}
+
+@media (max-width: 600px) {
+  #services .services-title {
+    font-size: clamp(30px, 9vw, 48px);
+    letter-spacing: -0.065em;
+  }
+}
