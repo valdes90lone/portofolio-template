@@ -3825,3 +3825,17 @@ p{font-size:var(--body-size);line-height:1.7}
  .project-slide{animation:none}
  .project-slide__visual img,.project-arrow,.project-github-link,.service-tile{transition:none}
 }
+
+
+/* Ajustement du hero mobile pour garder le message et les actions visibles. */
+@media(max-width:760px){
+  .hero{min-height:100svh;padding:88px 6% 32px}
+  .hero__intro{margin:138px auto 0}
+}
+@media(max-width:430px){
+  .hero{min-height:100svh;padding-top:82px;padding-bottom:28px}
+  .hero__intro{margin-top:132px}
+  .hero__identity{margin-bottom:16px}
+  .hero__description{margin-top:13px;line-height:1.55}
+  .hero__actions{margin-top:17px}
+}
