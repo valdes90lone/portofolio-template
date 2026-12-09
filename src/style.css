@@ -4446,3 +4446,34 @@ body[data-theme="white"] .back-to-top { color:var(--accent); }
 @media(prefers-reduced-motion:reduce) {
   .theme-option { transition:none; }
 }
+
+
+/* Finition du thème clair sur les grands panneaux et le hero. */
+body[data-theme="white"] .hero {
+  background: #fff !important;
+}
+body[data-theme="white"] main > section:not(.hero) {
+  background-color: #fff !important;
+  color: #20242c;
+}
+body[data-theme="white"] :is(.services-board,.services-board__intro,.expertise-panel,.process-panel,.projects-header,.projects-bottom,.testimonials-container) {
+  background-color: #f5f6f8;
+  color: #20242c;
+}
+body[data-theme="white"] :is(.service-tile,.pricing-card,.process-row,.testimonial-card,#faq details,.project-card) {
+  color: #20242c;
+}
+body[data-theme="white"] :is(.service-tile p,.pricing-card p,.pricing-features li,.process-row p,.expertise-tech p,.footer-links a) {
+  color: #64748b;
+}
+body[data-theme="white"] .site-header__cta,
+body[data-theme="white"] .hero__button--primary,
+body[data-theme="white"] .pricing-button--featured {
+  background: var(--accent);
+  color: #fff;
+}
+body[data-theme="white"] .hero__button--secondary {
+  border-color: #cbd5e1;
+  color: #20242c;
+  background: rgba(255,255,255,.8);
+}
