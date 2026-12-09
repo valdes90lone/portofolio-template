@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Synchroniser l'icône active avec la section visible
   const sections = document.querySelectorAll(
-    " #hero, #about, #services, #pricing, #process, #projects, #testimonials, #contact",
+    "#hero, #about, #services, #pricing, #process, #projects, #testimonials, #contact",
   );
 
   const navLinks = document.querySelectorAll(
@@ -114,57 +114,19 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ========================================
-   ANIMATION WORK PROCESS
+   PROCESS — REVEAL ANIMATIONS
 ======================================== */
-
 const processSection = document.querySelector(".process-section");
-
-if (processSection) {
-  const processIntro = processSection.querySelector(".process-intro");
-  const processSteps = gsap.utils.toArray(".process-step");
-  const processCenter = processSection.querySelector(".process-center");
-
-  gsap.set([processIntro, processCenter, ...processSteps], {
-    opacity: 0,
-  });
-
-  gsap
-    .timeline({
-      scrollTrigger: {
-        trigger: processSection,
-        start: "top 75%",
-        once: true,
-      },
-      defaults: {
-        ease: "power3.out",
-      },
-    })
-    .to(processIntro, {
-      opacity: 1,
-      x: 0,
-      duration: 0.7,
-    })
-    .to(
-      processCenter,
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 0.6,
-      },
-      "-=0.3",
-    )
-    .to(
-      processSteps,
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.55,
-        stagger: 0.12,
-      },
-      "-=0.2",
-    );
+if (processSection && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const processHeading = processSection.querySelector(".process-heading");
+  const processRows = processSection.querySelectorAll(".process-row");
+  gsap.fromTo(processHeading,{opacity:0,y:24},{opacity:1,y:0,duration:.65,ease:"power3.out",scrollTrigger:{trigger:processSection,start:"top 75%",once:true}});
+  gsap.fromTo(processRows,{opacity:0,y:18},{opacity:1,y:0,duration:.55,stagger:.12,ease:"power2.out",scrollTrigger:{trigger:processSection,start:"top 68%",once:true}});
 }
 
+/* ========================================
+   TESTIMONIALS CAROUSEL
+======================================== */
 /* ========================================
    TESTIMONIALS CAROUSEL
 ======================================== */
