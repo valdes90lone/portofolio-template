@@ -4602,3 +4602,21 @@ body :is(h1, h2, h3, h4, h5, h6) span:not(.no-accent) {
     letter-spacing: -0.065em;
   }
 }
+
+
+/* Testimonials: cards slightly narrower for more breathing room. */
+#testimonials .testimonial-card {
+  width: min(400px, 74%);
+}
+
+@media (max-width: 1024px) {
+  #testimonials .testimonial-card {
+    width: min(360px, 78%);
+  }
+}
+
+@media (max-width: 600px) {
+  #testimonials .testimonial-card {
+    width: 82%;
+  }
+}
