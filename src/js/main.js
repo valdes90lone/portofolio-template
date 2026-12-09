@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Synchroniser l'icône active avec la section visible
   const sections = document.querySelectorAll(
-    "#hero, #about, #services, #projects, #contact",
+    " #hero, #about, #services, #pricing, #process, #projects, #testimonials, #contact",
   );
 
   const navLinks = document.querySelectorAll(
@@ -404,4 +404,37 @@ Je reste disponible pour échanger avec vous.
       window.open(whatsappURL, "_blank", "noopener,noreferrer");
     });
   }
+});
+
+
+/* =========================================================
+   PROJECTS — accessible three-slide carousel
+========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const slides = [...document.querySelectorAll("[data-project-slide]")];
+  const dots = [...document.querySelectorAll("[data-project-dot]")];
+  const previous = document.getElementById("project-prev");
+  const next = document.getElementById("project-next");
+  if (!slides.length || !dots.length) return;
+
+  let activeIndex = 0;
+  const showProject = (index) => {
+    activeIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === activeIndex;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+    });
+    dots.forEach((dot, i) => {
+      const active = i === activeIndex;
+      dot.classList.toggle("is-active", active);
+      if (active) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  };
+
+  previous?.addEventListener("click", () => showProject(activeIndex - 1));
+  next?.addEventListener("click", () => showProject(activeIndex + 1));
+  dots.forEach((dot, i) => dot.addEventListener("click", () => showProject(i)));
+  showProject(0);
 });
