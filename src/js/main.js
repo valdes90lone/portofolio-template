@@ -518,3 +518,40 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+
+/* ========================================
+   THEME SWITCHER — changement instantané
+======================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  const root = document.documentElement;
+  const buttons = [...document.querySelectorAll("[data-theme-choice]")];
+  const allowedThemes = ["lime", "blue", "orange", "red", "white"];
+  if (!buttons.length) return;
+
+  const applyTheme = (theme) => {
+    const selected = allowedThemes.includes(theme) ? theme : "lime";
+    root.dataset.theme = selected === "lime" ? "" : selected;
+    document.body.dataset.theme = selected;
+    buttons.forEach((button) => {
+      const active = button.dataset.themeChoice === selected;
+      button.setAttribute("aria-pressed", String(active));
+    });
+    const themeColors = {
+      lime: "#080a08",
+      blue: "#080a08",
+      orange: "#080a08",
+      red: "#090909",
+      white: "#ffffff",
+    };
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColors[selected]);
+    try { localStorage.setItem("portfolio-theme", selected); } catch {}
+  };
+
+  let savedTheme = "lime";
+  try { savedTheme = localStorage.getItem("portfolio-theme") || "lime"; } catch {}
+  applyTheme(savedTheme);
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => applyTheme(button.dataset.themeChoice));
+  });
+});
