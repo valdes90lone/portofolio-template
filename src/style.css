@@ -4379,3 +4379,14 @@ p{font-size:var(--body-size);line-height:1.7}
 @media (prefers-reduced-motion: reduce) {
   .service-tile { transition: none; }
 }
+
+
+/* Titres : accent vert cohérent sur l'ensemble du portfolio. */
+:where(h1, h2, h3, h4, h5, h6) {
+  color: var(--lime);
+}
+
+/* Les titres des cartes vert clair restent vert foncé pour le contraste. */
+.service-tile--featured :where(h1, h2, h3, h4, h5, h6) {
+  color: #14351f;
+}
