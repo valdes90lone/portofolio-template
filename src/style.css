@@ -3534,3 +3534,45 @@ a {
     transition: none;
   }
 }
+
+
+/* FINITIONS — cohérence visuelle, accessibilité et responsive */
+:root {
+  --font: "Inter", sans-serif;
+  --font-display: "Poppins", "Inter", sans-serif;
+  --lime: #d5ff32;
+  --black: #080a08;
+  --panel: #171917;
+  --surface: #202320;
+  --white: #f7f8f5;
+  --muted: #a5aaa2;
+}
+html, body { max-width: 100%; overflow-x: clip; }
+body { font-family: var(--font); text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .site-brand__name, .site-brand__mark { font-family: var(--font-display); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--lime); outline-offset: 4px;
+}
+.mobile-sidebar {
+  right: 0; width: min(420px, 88vw); max-width: 100%;
+  transform: translate3d(110%, 0, 0); will-change: transform; overscroll-behavior: contain;
+}
+.mobile-sidebar.is-open { transform: translate3d(0, 0, 0); }
+.sidebar-overlay { width: 100%; max-width: 100%; }
+.project-link.is-unavailable { cursor: not-allowed; opacity: .55; }
+@media (max-width: 650px) {
+  .page-section { scroll-snap-stop: normal; }
+  .site-header { padding: 14px 6%; }
+  .site-header__inner { grid-template-columns: 1fr auto; gap: 12px; }
+  .desktop-nav, .site-header__cta { display: none; }
+  .hero__intro { width: 100%; max-width: 560px; }
+  .hero__portrait { max-width: 100%; }
+  .mobile-sidebar { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
