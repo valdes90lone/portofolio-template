@@ -164,15 +164,14 @@ function updateTestimonials() {
 }
 
 function nextTestimonial() {
+  if (!testimonialCards.length) return;
   testimonialIndex = (testimonialIndex + 1) % testimonialCards.length;
-
   updateTestimonials();
 }
 
 function prevTestimonial() {
-  testimonialIndex =
-    (testimonialIndex - 1 + testimonialCards.length) % testimonialCards.length;
-
+  if (!testimonialCards.length) return;
+  testimonialIndex = (testimonialIndex - 1 + testimonialCards.length) % testimonialCards.length;
   updateTestimonials();
 }
 
@@ -187,6 +186,73 @@ testimonialDots.forEach((dot, index) => {
 });
 
 updateTestimonials();
+
+/* Défilement automatique, avec pause au survol et au clavier. */
+function enableCarouselAutoplay(container, advance, delay = 5000) {
+  if (!container || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let autoplayId;
+  const start = () => {
+    window.clearInterval(autoplayId);
+    if (!document.hidden) autoplayId = window.setInterval(advance, delay);
+  };
+  const stop = () => window.clearInterval(autoplayId);
+
+  container.addEventListener("mouseenter", stop);
+  container.addEventListener("mouseleave", start);
+  container.addEventListener("focusin", stop);
+  container.addEventListener("focusout", (event) => {
+    if (!container.contains(event.relatedTarget)) start();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  start();
+}
+
+function enableGrabNavigation(container, onNext, onPrevious) {
+  if (!container) return;
+
+  let startX = 0;
+  let startY = 0;
+  let isDragging = false;
+
+  container.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    startX = event.clientX;
+    startY = event.clientY;
+    isDragging = true;
+    container.classList.add("is-grabbing");
+  });
+
+  const finishDrag = (event) => {
+    if (!isDragging) return;
+    const deltaX = event.clientX - startX;
+    const deltaY = event.clientY - startY;
+    isDragging = false;
+    container.classList.remove("is-grabbing");
+
+    if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+    if (deltaX < 0) onNext();
+    else onPrevious();
+  };
+
+  container.addEventListener("pointerup", finishDrag);
+  container.addEventListener("pointercancel", () => {
+    isDragging = false;
+    container.classList.remove("is-grabbing");
+  });
+  container.addEventListener("lostpointercapture", () => {
+    isDragging = false;
+    container.classList.remove("is-grabbing");
+  });
+}
+
+const testimonialStage = document.getElementById("testimonial-stage");
+enableGrabNavigation(testimonialStage, nextTestimonial, prevTestimonial);
+enableCarouselAutoplay(testimonialStage, nextTestimonial, 5500);
 
 /* ========================================
    PROJECTS — GSAP ANIMATIONS
@@ -395,8 +461,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  previous?.addEventListener("click", () => showProject(activeIndex - 1));
-  next?.addEventListener("click", () => showProject(activeIndex + 1));
+  const showNextProject = () => showProject(activeIndex + 1);
+  const showPreviousProject = () => showProject(activeIndex - 1);
+
+  previous?.addEventListener("click", showPreviousProject);
+  next?.addEventListener("click", showNextProject);
   dots.forEach((dot, i) => dot.addEventListener("click", () => showProject(i)));
+
+  const projectCarousel = document.querySelector(".project-carousel");
+  enableGrabNavigation(projectCarousel, showNextProject, showPreviousProject);
+  enableCarouselAutoplay(projectCarousel, showNextProject, 6000);
+
   showProject(0);
 });
