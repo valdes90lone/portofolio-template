@@ -3663,7 +3663,9 @@ p{font-size:var(--body-size);line-height:1.7}
 /* Services: layout asymétrique et grand panneau clair. */
 .services-section{min-height:0;padding:clamp(76px,9vw,130px) var(--section-gutter);background:#080a08}
 .services-layout{width:100%;max-width:1440px;margin:0 auto;display:block}
-.services-heading{margin:0 0 clamp(28px,4vw,54px);text-align:left}
+.services-heading{position:relative;z-index:1;width:100%;max-width:720px;margin:0 auto clamp(28px,4vw,54px);text-align:center}
+.services-heading .section-kicker{display:flex;justify-content:center;align-items:center;margin-inline:auto}
+.services-title{margin-inline:auto}
 .services-heading .section-kicker{font-size:10px}
 .services-title{font-size:clamp(42px,5.2vw,70px);line-height:.98}
 .services-title span{color:var(--lime)}
