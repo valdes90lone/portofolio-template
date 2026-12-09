@@ -192,11 +192,16 @@ function enableCarouselAutoplay(container, advance, delay = 5000) {
   if (!container || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   let autoplayId;
-  const start = () => {
+  const stop = () => {
     window.clearInterval(autoplayId);
-    if (!document.hidden) autoplayId = window.setInterval(advance, delay);
+    autoplayId = undefined;
   };
-  const stop = () => window.clearInterval(autoplayId);
+  const start = () => {
+    stop();
+    if (!document.hidden && !container.matches(":hover") && !container.contains(document.activeElement)) {
+      autoplayId = window.setInterval(advance, delay);
+    }
+  };
 
   container.addEventListener("mouseenter", stop);
   container.addEventListener("mouseleave", start);
@@ -204,6 +209,11 @@ function enableCarouselAutoplay(container, advance, delay = 5000) {
   container.addEventListener("focusout", (event) => {
     if (!container.contains(event.relatedTarget)) start();
   });
+  container.addEventListener("pointerdown", stop);
+  window.addEventListener("pointerup", () => {
+    if (!container.matches(":hover") && !container.contains(document.activeElement)) start();
+  });
+  window.addEventListener("pointercancel", start);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
     else start();
@@ -218,36 +228,41 @@ function enableGrabNavigation(container, onNext, onPrevious) {
   let startX = 0;
   let startY = 0;
   let isDragging = false;
+  let activePointerId = null;
 
   container.addEventListener("pointerdown", (event) => {
+    if (event.target.closest("button, a, input, select, textarea")) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
+
     startX = event.clientX;
     startY = event.clientY;
+    activePointerId = event.pointerId;
     isDragging = true;
     container.classList.add("is-grabbing");
   });
 
+  const resetDrag = () => {
+    isDragging = false;
+    activePointerId = null;
+    container.classList.remove("is-grabbing");
+  };
+
   const finishDrag = (event) => {
-    if (!isDragging) return;
+    if (!isDragging || event.pointerId !== activePointerId) return;
+
     const deltaX = event.clientX - startX;
     const deltaY = event.clientY - startY;
-    isDragging = false;
-    container.classList.remove("is-grabbing");
+    resetDrag();
 
+    // Ne change de carte que si le geste est clairement horizontal.
     if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
     if (deltaX < 0) onNext();
     else onPrevious();
   };
 
   container.addEventListener("pointerup", finishDrag);
-  container.addEventListener("pointercancel", () => {
-    isDragging = false;
-    container.classList.remove("is-grabbing");
-  });
-  container.addEventListener("lostpointercapture", () => {
-    isDragging = false;
-    container.classList.remove("is-grabbing");
-  });
+  window.addEventListener("pointerup", finishDrag);
+  window.addEventListener("pointercancel", resetDrag);
 }
 
 const testimonialStage = document.getElementById("testimonial-stage");
