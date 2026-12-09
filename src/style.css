@@ -4620,3 +4620,26 @@ body :is(h1, h2, h3, h4, h5, h6) span:not(.no-accent) {
     width: 82%;
   }
 }
+
+/* CONFORT DE DÉFILEMENT MOBILE
+   Désactive l'accrochage des sections et laisse le contenu déterminer
+   naturellement la hauteur de chaque section sur les petits écrans. */
+@media (max-width: 760px) {
+  html {
+    scroll-snap-type: none !important;
+    scroll-padding-top: 76px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .page-section {
+    height: auto;
+    min-height: 100svh;
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 100svh;
+  }
+}
