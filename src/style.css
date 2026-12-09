@@ -4390,3 +4390,80 @@ body :is(h1, h2, h3, h4, h5, h6) {
 .service-tile--featured :is(h1, h2, h3, h4, h5, h6) {
   color: #14351f !important;
 }
+
+/* =========================================================
+   IDENTITÉ VERTE — cartes Services / Processus et CTA Contact
+   Aucun sélecteur de thème : le portfolio conserve son vert
+   citron d'origine comme unique couleur d'accent.
+========================================================= */
+#contact #contact-submit {
+  background: linear-gradient(135deg, #d5ff32 0%, #a8df27 55%, #7fbd20 100%) !important;
+  color: #10170b !important;
+  border: 1px solid rgba(213, 255, 50, .45) !important;
+  box-shadow: 0 12px 28px rgba(143, 199, 35, .2) !important;
+}
+#contact #contact-submit:hover {
+  background: linear-gradient(135deg, #e0ff65 0%, #b8ed3b 55%, #91cf2b 100%) !important;
+  color: #10170b !important;
+  box-shadow: 0 16px 34px rgba(143, 199, 35, .3) !important;
+}
+#contact #contact-submit:focus-visible {
+  outline: 3px solid rgba(213, 255, 50, .55) !important;
+  outline-offset: 3px;
+}
+
+/* Toutes les cartes de services adoptent un dégradé vert. */
+#services .services-board .service-tile {
+  background: linear-gradient(145deg, #285c3b 0%, #1d472e 58%, #173b29 100%) !important;
+  color: #f7fbf5 !important;
+  border: 1px solid rgba(184, 232, 157, .24) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .16);
+}
+#services .services-board .service-tile--featured {
+  background: linear-gradient(145deg, #8bcf58 0%, #4e9c48 52%, #286b3b 100%) !important;
+  color: #102417 !important;
+  border-color: rgba(210, 255, 185, .48) !important;
+}
+#services .services-board .service-tile > i,
+#services .services-board .service-tile h3 {
+  color: #c5f28e !important;
+}
+#services .services-board .service-tile > span {
+  color: #b8d6b6 !important;
+}
+#services .services-board .service-tile p {
+  color: #d5e7d3 !important;
+}
+#services .services-board .service-tile a {
+  color: #d5ff9b !important;
+}
+#services .services-board .service-tile--featured > i,
+#services .services-board .service-tile--featured h3,
+#services .services-board .service-tile--featured > span,
+#services .services-board .service-tile--featured p,
+#services .services-board .service-tile--featured a {
+  color: #14351f !important;
+}
+
+/* Les étapes du processus restent cohérentes avec les cartes Services. */
+#process .process-panel {
+  background: linear-gradient(135deg, #102719 0%, #183b27 55%, #214d31 100%) !important;
+  color: #f4f8f1 !important;
+}
+#process .process-panel .process-step-copy {
+  background: linear-gradient(145deg, #285c3b 0%, #1d472e 58%, #173b29 100%) !important;
+  border: 1px solid rgba(184, 232, 157, .24) !important;
+  color: #f7fbf5 !important;
+}
+#process .process-panel .process-step-copy > span,
+#process .process-panel .process-step-copy h3 {
+  color: #c5f28e !important;
+}
+#process .process-panel .process-step-copy p {
+  color: #d5e7d3 !important;
+}
+#process .process-panel .process-step-icon {
+  background: linear-gradient(145deg, #8bcf58 0%, #4e9c48 100%) !important;
+  border-color: rgba(210, 255, 185, .45) !important;
+  color: #102417 !important;
+}
