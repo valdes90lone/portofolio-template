@@ -4158,3 +4158,62 @@ p{font-size:var(--body-size);line-height:1.7}
   .testimonials-heading{margin-bottom:22px}
   .testimonial-card{padding:19px}
 }
+
+
+/* Contact — donner plus d'espace au contenu et assombrir le formulaire. */
+@media(min-width:1024px){
+  #contact>div{
+    grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    gap:clamp(38px,5vw,72px);
+    max-width:1240px;
+  }
+  #contact>div>div:last-child{
+    width:100%;
+    max-width:490px;
+    justify-self:end;
+  }
+}
+#contact>div>div:last-child{
+  background:#191d19;
+  color:#f3f5f0;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 24px 70px rgba(0,0,0,.24);
+}
+#contact>div>div:last-child>span{
+  color:#d5ff32;
+}
+#contact>div>div:last-child h3{
+  color:#f3f5f0;
+}
+#contact>div>div:last-child>p{
+  color:#a7afa4;
+}
+#contact #contact-form label{
+  color:#e2e7df;
+}
+#contact #contact-form input,
+#contact #contact-form select,
+#contact #contact-form textarea{
+  background:#111611;
+  color:#f3f5f0;
+  border-color:rgba(255,255,255,.12);
+}
+#contact #contact-form input::placeholder,
+#contact #contact-form textarea::placeholder{
+  color:#788176;
+}
+#contact #contact-form select{
+  color:#d7ddd3;
+}
+#contact #contact-form input:focus,
+#contact #contact-form select:focus,
+#contact #contact-form textarea:focus{
+  border-color:#d5ff32;
+  box-shadow:0 0 0 3px rgba(213,255,50,.1);
+}
+@media(max-width:760px){
+  #contact>div>div:last-child{
+    max-width:560px;
+    justify-self:stretch;
+  }
+}
