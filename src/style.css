@@ -4217,3 +4217,33 @@ p{font-size:var(--body-size);line-height:1.7}
     justify-self:stretch;
   }
 }
+
+
+/* Carrousels — curseur grab, glisser horizontal et confort tactile. */
+.project-carousel,
+.testimonial-stage {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.project-carousel.is-grabbing,
+.testimonial-stage.is-grabbing {
+  cursor: grabbing;
+}
+
+.project-carousel a,
+.testimonial-stage a,
+.project-carousel button,
+.testimonial-stage button {
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-carousel,
+  .testimonial-stage {
+    cursor: auto;
+  }
+}
