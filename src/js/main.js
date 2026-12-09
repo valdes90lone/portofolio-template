@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let previousOverflow = "";
 
   function openMenu() {
+    if (sidebar.classList.contains("is-open")) return;
     previousOverflow = document.body.style.overflow;
 
     sidebar.classList.add("is-open");
@@ -33,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function closeMenu() {
+    if (!sidebar.classList.contains("is-open")) return;
     sidebar.classList.remove("is-open");
     overlay.classList.remove("is-visible");
 
@@ -341,27 +343,38 @@ document.addEventListener("DOMContentLoaded", () => {
       event.preventDefault();
 
       // Récupération des champs
-      const name = document.getElementById("contact-name").value.trim();
-      const email = document.getElementById("contact-email").value.trim();
-      const service = document.getElementById("contact-service").value;
-      const message = document.getElementById("contact-message").value.trim();
+      const nameField = document.getElementById("contact-name");
+      const emailField = document.getElementById("contact-email");
+      const serviceField = document.getElementById("contact-service");
+      const messageField = document.getElementById("contact-message");
+      if (!nameField || !emailField || !serviceField || !messageField) return;
 
-      // Réinitialiser les erreurs
-      contactError.classList.add("hidden");
-      contactError.textContent = "";
+      const name = nameField.value.trim();
+      const email = emailField.value.trim();
+      const service = serviceField.value;
+      const message = messageField.value.trim();
+
+      if (contactError) {
+        contactError.classList.add("hidden");
+        contactError.textContent = "";
+      }
 
       // Vérification
       if (!name || !email || !service || !message) {
-        contactError.textContent = "Veuillez remplir tous les champs.";
-        contactError.classList.remove("hidden");
+        if (contactError) {
+          contactError.textContent = "Veuillez remplir tous les champs.";
+          contactError.classList.remove("hidden");
+        }
         return;
       }
 
       // Vérification du numéro WhatsApp configuré
       if (!/^\d{8,15}$/.test(CONTACT_CONFIG.whatsapp)) {
-        contactError.textContent =
-          "Le numéro WhatsApp du développeur doit être configuré dans le JavaScript.";
-        contactError.classList.remove("hidden");
+        if (contactError) {
+          contactError.textContent =
+            "Le numéro WhatsApp du développeur doit être configuré dans le JavaScript.";
+          contactError.classList.remove("hidden");
+        }
         return;
       }
 
