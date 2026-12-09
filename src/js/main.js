@@ -519,3 +519,243 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+
+
+/* =========================================================
+   PORTFOLIO — GLOBAL GSAP REVEALS
+   Animations adaptées aux classes réelles du portfolio.
+========================================================= */
+(() => {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (reduceMotion) {
+    // Le contenu reste immédiatement visible si l'utilisateur
+    // préfère limiter les animations.
+    gsap.set(
+      [
+        ".hero__intro > *",
+        ".hero__identity",
+        ".hero__description",
+        ".hero__actions",
+        ".expertise-copy > *",
+        ".expertise-panel",
+        ".services-heading",
+        ".services-side > *",
+        ".service-tile",
+        ".pricing-header > *",
+        ".pricing-card",
+        ".testimonials-heading > *",
+        "#testimonials .testimonial-stage",
+        "#contact > div > *",
+        ".footer-container > *",
+      ],
+      { clearProps: "all" },
+    );
+    return;
+  }
+
+  // Fonction commune : apparition au moment où la section entre
+  // dans la zone visible de l'écran.
+  const revealOnScroll = (targets, trigger, options = {}) => {
+    const elements = gsap.utils.toArray(targets).filter(Boolean);
+    if (!elements.length) return;
+
+    gsap.fromTo(
+      elements,
+      {
+        autoAlpha: 0,
+        y: options.fromY ?? 34,
+      },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: options.duration ?? 0.75,
+        delay: options.delay ?? 0,
+        stagger: options.stagger ?? 0,
+        ease: options.ease ?? "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: trigger || elements[0],
+          start: options.start ?? "top 82%",
+          once: true,
+        },
+      },
+    );
+  };
+
+  /* HERO — entrée progressive au chargement */
+  const hero = document.querySelector("#hero");
+  if (hero) {
+    const heroTimeline = gsap.timeline({
+      defaults: { ease: "power3.out" },
+      delay: 0.12,
+    });
+
+    heroTimeline
+      .fromTo(
+        ".hero__badge",
+        { autoAlpha: 0, y: 22, scale: 0.92 },
+        { autoAlpha: 1, y: 0, scale: 1, duration: 0.65 },
+      )
+      .fromTo(
+        ".hero__title",
+        { autoAlpha: 0, y: 38 },
+        { autoAlpha: 1, y: 0, duration: 0.85 },
+        "-=0.28",
+      )
+      .fromTo(
+        ".hero__description",
+        { autoAlpha: 0, y: 24 },
+        { autoAlpha: 1, y: 0, duration: 0.7 },
+        "-=0.42",
+      )
+      .fromTo(
+        ".hero__actions",
+        { autoAlpha: 0, y: 20 },
+        { autoAlpha: 1, y: 0, duration: 0.65 },
+        "-=0.35",
+      );
+
+    // Portrait : mouvement léger, sans zoom permanent.
+    const portrait = hero.querySelector(".hero__portrait");
+    if (portrait) {
+      gsap.fromTo(
+        portrait,
+        { autoAlpha: 0, x: 38, scale: 0.96 },
+        {
+          autoAlpha: 1,
+          x: 0,
+          scale: 1,
+          duration: 1.15,
+          delay: 0.35,
+          ease: "power2.out",
+        },
+      );
+    }
+
+    // Navigation : apparition discrète uniquement au chargement.
+    gsap.fromTo(
+      ".site-header__inner > *",
+      { autoAlpha: 0, y: -14 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.55,
+        stagger: 0.08,
+        delay: 0.15,
+        ease: "power2.out",
+      },
+    );
+  }
+
+  /* ABOUT / EXPERTISE */
+  const about = document.querySelector("#about");
+  if (about) {
+    revealOnScroll(
+      ".expertise-copy > *",
+      about,
+      { stagger: 0.12, fromY: 28, start: "top 78%" },
+    );
+    revealOnScroll(
+      ".expertise-panel",
+      about,
+      { delay: 0.12, fromY: 42, duration: 0.85, start: "top 76%" },
+    );
+    revealOnScroll(
+      ".expertise-tech",
+      ".expertise-panel",
+      { stagger: 0.07, fromY: 18, start: "top 78%" },
+    );
+  }
+
+  /* SERVICES */
+  const services = document.querySelector("#services");
+  if (services) {
+    revealOnScroll(".services-heading", services, { fromY: 24 });
+    revealOnScroll(
+      ".services-side > *",
+      ".services-content",
+      { stagger: 0.12, fromY: 25, start: "top 78%" },
+    );
+    revealOnScroll(
+      ".service-tile",
+      ".services-board",
+      { stagger: 0.13, fromY: 30, start: "top 80%" },
+    );
+  }
+
+  /* OFFRES & TARIFS */
+  const pricing = document.querySelector("#pricing");
+  if (pricing) {
+    revealOnScroll(
+      ".pricing-header > *",
+      pricing,
+      { stagger: 0.1, fromY: 24 },
+    );
+    revealOnScroll(
+      ".pricing-card",
+      ".pricing-grid",
+      { stagger: 0.16, fromY: 42, duration: 0.8, start: "top 80%" },
+    );
+  }
+
+  /* PROCESSUS : l'animation de la timeline existante est conservée. */
+
+  /* PROJETS : l'animation GSAP et le carrousel existants sont conservés. */
+
+  /* TÉMOIGNAGES — animer le bloc complet pour ne pas perturber
+     les transformations et opacités gérées par le carrousel. */
+  const testimonials = document.querySelector("#testimonials");
+  if (testimonials) {
+    revealOnScroll(
+      ".testimonials-heading > *",
+      testimonials,
+      { stagger: 0.1, fromY: 24 },
+    );
+    revealOnScroll(
+      ".testimonial-stage",
+      testimonials,
+      { delay: 0.12, fromY: 28, duration: 0.8, start: "top 78%" },
+    );
+    revealOnScroll(
+      ".testimonial-controls",
+      testimonials,
+      { delay: 0.22, fromY: 16, duration: 0.6, start: "top 78%" },
+    );
+  }
+
+  /* CONTACT */
+  const contact = document.querySelector("#contact");
+  if (contact) {
+    revealOnScroll(
+      "#contact > div > *",
+      contact,
+      { stagger: 0.16, fromY: 36, duration: 0.85, start: "top 78%" },
+    );
+    revealOnScroll(
+      "#contact form > *",
+      "#contact form",
+      { stagger: 0.07, fromY: 18, duration: 0.6, start: "top 82%" },
+    );
+  }
+
+  /* FOOTER */
+  const footer = document.querySelector(".portfolio-footer");
+  if (footer) {
+    revealOnScroll(
+      ".footer-container > *",
+      footer,
+      { stagger: 0.1, fromY: 22, duration: 0.65, start: "top 90%" },
+    );
+    revealOnScroll(
+      ".footer-bottom",
+      footer,
+      { delay: 0.15, fromY: 14, duration: 0.55, start: "top 95%" },
+    );
+  }
+
+  // Recalcule les positions après l'initialisation des animations.
+  requestAnimationFrame(() => ScrollTrigger.refresh());
+})();
