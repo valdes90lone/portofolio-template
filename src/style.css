@@ -4200,7 +4200,14 @@ p{font-size:var(--body-size);line-height:1.7}
 }
 #contact #contact-form input::placeholder,
 #contact #contact-form textarea::placeholder{
-  color:#788176;
+  /* Placeholder plus clair pour rester lisible sur les champs sombres. */
+  color:#a6b39f;
+}
+#contact #contact-form input:focus-visible,
+#contact #contact-form select:focus-visible,
+#contact #contact-form textarea:focus-visible{
+  outline:2px solid #d5ff32;
+  outline-offset:2px;
 }
 #contact #contact-form select{
   color:#d7ddd3;
