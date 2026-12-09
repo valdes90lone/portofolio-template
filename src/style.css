@@ -4310,170 +4310,72 @@ p{font-size:var(--body-size);line-height:1.7}
   }
 }
 
-
-/* =========================================================
-   THEME SWITCHER — palettes dynamiques
-========================================================= */
+/* Identité fixe : vert citron et surfaces sombres. */
 :root {
-  --accent: #d5ff32;
+  --accent: var(--lime);
   --accent-rgb: 213, 255, 50;
-  --theme-bg: #080a08;
-  --theme-panel: #171917;
-  --theme-surface: #202320;
-  --theme-text: #f7f8f5;
-  --theme-muted: #a5aaa2;
-  color-scheme: dark;
-}
-:root[data-theme="blue"] {
-  --accent: #246bfd; --accent-rgb: 36, 107, 253;
-  --theme-bg: #080a08; --theme-panel: #121820; --theme-surface: #1b2635;
-}
-:root[data-theme="orange"] {
-  --accent: #ff8a24; --accent-rgb: 255, 138, 36;
-  --theme-bg: #080a08; --theme-panel: #17130f; --theme-surface: #241b14;
-}
-:root[data-theme="red"] {
-  --accent: #f04444; --accent-rgb: 240, 68, 68;
-  --theme-bg: #090909; --theme-panel: #191313; --theme-surface: #251919;
-}
-:root[data-theme="white"] {
-  --accent: #2563eb; --accent-rgb: 37, 99, 235;
-  --theme-bg: #ffffff; --theme-panel: #f5f6f8; --theme-surface: #e8ebf0;
-  --theme-text: #20242c; --theme-muted: #64748b;
-  color-scheme: light;
-}
-:root[data-theme="blue"], :root[data-theme="orange"], :root[data-theme="red"] {
-  color-scheme: dark;
 }
 
-/* Couleurs de base et surfaces pilotées par le thème. */
-:root[data-theme] html, :root[data-theme] body { background: var(--theme-bg); }
-html:has(body[data-theme="white"]), body[data-theme="white"] {
-  background: #fff;
-  color: #20242c;
+/* Services : panneaux et cartes en dégradés verts. */
+.services-board {
+  background: linear-gradient(135deg, #102719 0%, #183b27 52%, #214d31 100%);
+  color: #f4f8f1;
+  border: 1px solid rgba(157, 220, 116, .18);
 }
-body[data-theme="white"] .site-header,
-body[data-theme="white"] .desktop-nav,
-body[data-theme="white"] .mobile-sidebar,
-body[data-theme="white"] .theme-switcher,
-body[data-theme="white"] .back-to-top {
-  background: rgba(255,255,255,.88);
-  color: #20242c;
-  border-color: rgba(32,36,44,.12);
+.services-board__intro .section-kicker { color: #b5d7b5; }
+.services-board__intro h3 { color: #f4f8f1; }
+.services-board__intro h3 em { color: #a8d88e; }
+.services-board__intro p { color: #c0d2c1; }
+.service-tile {
+  background: linear-gradient(145deg, #285c3b 0%, #1d472e 58%, #173b29 100%);
+  color: #f7fbf5;
+  border: 1px solid rgba(184, 232, 157, .22);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .13);
 }
-body[data-theme="white"] .desktop-nav__link,
-body[data-theme="white"] .site-brand,
-body[data-theme="white"] .mobile-nav-link,
-body[data-theme="white"] .mobile-sidebar__signature { color: #20242c; }
-body[data-theme="white"] .site-brand__mark,
-body[data-theme="white"] .site-header__cta,
-body[data-theme="white"] .hero__button--primary,
-body[data-theme="white"] .pricing-button--featured { color: #fff; }
-body[data-theme="white"] :is(.about,.services-section,.pricing-section,.process-section,.projects-section,.testimonials-section,#faq,#contact,.portfolio-footer) {
-  background-color: #fff !important;
-  color: #20242c;
+.service-tile--featured {
+  background: linear-gradient(145deg, #8bcf58 0%, #4e9c48 52%, #286b3b 100%);
+  color: #102417;
+  border-color: rgba(210, 255, 185, .45);
 }
-body[data-theme="white"] :is(.expertise-panel,.service-tile,.pricing-card,.process-panel,.testimonial-card,#faq details,#contact>div>div:last-child,.project-card,.projects-grid article) {
-  background: #f5f6f8 !important;
-  color: #20242c !important;
-  border-color: #e2e8f0 !important;
-}
-body[data-theme="white"] :is(h1,h2,h3,h4,p,li,.section-kicker,.pricing-eyebrow,.pricing-number,.pricing-features-title,.expertise-panel__heading,.process-step-copy span,.footer-heading,.footer-description,.footer-links a) {
-  color: #20242c;
-}
-body[data-theme="white"] :is(.hero__description,.expertise-description,.expertise-lead,.services-side__text,.pricing-description,.pricing-summary,.process-heading>p,.process-step-copy p,.testimonial-quote,.footer-location,.footer-copyright) {
-  color: #64748b !important;
-}
-body[data-theme="white"] #contact>div>div:last-child h3,
-body[data-theme="white"] #contact>div>div:last-child>p,
-body[data-theme="white"] #contact #contact-form label { color: #20242c; }
-body[data-theme="white"] #contact #contact-form :is(input,select,textarea) {
-  background: #fff; color: #20242c; border-color: #cbd5e1;
-}
-body[data-theme="white"] .hero::before {
-  background: linear-gradient(90deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.92) 25%,rgba(255,255,255,.65) 45%,rgba(255,255,255,.05) 75%),linear-gradient(0deg,rgba(255,255,255,.45),transparent 35%);
-}
-body[data-theme="white"] .mobile-menu-toggle { background:#fff; border-color:#cbd5e1; }
-body[data-theme="white"] .mobile-menu-toggle span { background:var(--accent); }
-body[data-theme="white"] .back-to-top { color:var(--accent); }
+.service-tile>i { color: #c5f28e; }
+.service-tile--featured>i { color: #14351f; }
+.service-tile>span { color: #b8d6b6; }
+.service-tile--featured>span { color: #214b2b; }
+.service-tile h3 { color: #f7fbf5; }
+.service-tile--featured h3 { color: #102417; }
+.service-tile p, .service-tile--featured p { color: #d5e7d3; }
+.service-tile a, .service-tile--featured a { color: #d5ff9b; }
+.service-tile--featured a { color: #12351f; }
+.service-tile:hover { box-shadow: 0 16px 34px rgba(0, 0, 0, .22); }
 
-/* Sélecteur flottant, discret et utilisable sur mobile. */
-.theme-switcher {
-  position: fixed;
-  left: clamp(14px, 2.5vw, 30px);
-  bottom: clamp(14px, 2.5vw, 30px);
-  z-index: 1100;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px 13px;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 16px;
-  background: rgba(20,23,20,.88);
-  color: #f7f8f5;
-  box-shadow: 0 12px 35px rgba(0,0,0,.22);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+/* Processus : panneau et étapes avec une profondeur verte cohérente. */
+.process-panel {
+  background: linear-gradient(135deg, #102719 0%, #183b27 55%, #214d31 100%);
+  color: #f4f8f1;
+  border: 1px solid rgba(157, 220, 116, .18);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, .2);
 }
-.theme-switcher__label {
-  display:flex; align-items:center; gap:7px;
-  margin-right:3px; font-size:9px; font-weight:800;
-  letter-spacing:.12em; color:inherit; opacity:.75;
+.process-heading .section-kicker { color: #b5d7b5; }
+.process-heading h2 { color: #f4f8f1; }
+.process-heading h2 span { color: #a8d88e; }
+.process-heading>p:last-child { color: #c0d2c1; }
+.process-timeline::before { background: rgba(190, 226, 178, .3); }
+.process-step-icon {
+  background: linear-gradient(145deg, #8bcf58, #3f9148);
+  border-color: rgba(210, 255, 185, .4);
+  color: #102417;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .2);
 }
-.theme-option {
-  display:grid; place-items:center;
-  width:25px; height:25px; padding:0;
-  border:1px solid rgba(127,127,127,.35);
-  border-radius:50%; background:transparent; cursor:pointer;
-  transition:transform .2s ease, border-color .2s ease;
+.process-step-number { color: #c4e6b8; }
+.process-step-copy {
+  background: linear-gradient(145deg, #285c3b 0%, #1d472e 58%, #173b29 100%);
+  border: 1px solid rgba(184, 232, 157, .2);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .12);
 }
-.theme-option span {
-  display:block; width:15px; height:15px;
-  border-radius:50%; background:var(--swatch);
-  border:1px solid rgba(0,0,0,.14);
-}
-.theme-option:hover { transform:translateY(-2px) scale(1.08); }
-.theme-option[aria-pressed="true"] {
-  border:2px solid var(--accent); transform:scale(1.12);
-}
-.theme-option:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-@media(max-width:600px) {
-  .theme-switcher { left:12px; bottom:12px; gap:7px; padding:9px 10px; border-radius:14px; }
-  .theme-switcher__label { font-size:8px; gap:5px; }
-  .theme-option { width:23px; height:23px; }
-  .theme-option span { width:13px; height:13px; }
-}
-@media(prefers-reduced-motion:reduce) {
-  .theme-option { transition:none; }
-}
-
-
-/* Finition du thème clair sur les grands panneaux et le hero. */
-body[data-theme="white"] .hero {
-  background: #fff !important;
-}
-body[data-theme="white"] main > section:not(.hero) {
-  background-color: #fff !important;
-  color: #20242c;
-}
-body[data-theme="white"] :is(.services-board,.services-board__intro,.expertise-panel,.process-panel,.projects-header,.projects-bottom,.testimonials-container) {
-  background-color: #f5f6f8;
-  color: #20242c;
-}
-body[data-theme="white"] :is(.service-tile,.pricing-card,.process-row,.testimonial-card,#faq details,.project-card) {
-  color: #20242c;
-}
-body[data-theme="white"] :is(.service-tile p,.pricing-card p,.pricing-features li,.process-row p,.expertise-tech p,.footer-links a) {
-  color: #64748b;
-}
-body[data-theme="white"] .site-header__cta,
-body[data-theme="white"] .hero__button--primary,
-body[data-theme="white"] .pricing-button--featured {
-  background: var(--accent);
-  color: #fff;
-}
-body[data-theme="white"] .hero__button--secondary {
-  border-color: #cbd5e1;
-  color: #20242c;
-  background: rgba(255,255,255,.8);
+.process-step-copy>span { color: #bce49d; }
+.process-step-copy h3 { color: #f7fbf5; }
+.process-step-copy p { color: #d1e2d0; }
+.process-cta { background: linear-gradient(135deg, #8bcf58, #4e9c48); color: #102417; }
+@media (prefers-reduced-motion: reduce) {
+  .service-tile { transition: none; }
 }
