@@ -276,8 +276,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // CONFIGURATION : remplace ces deux valeurs
   const CONTACT_CONFIG = {
-    email: "TON_EMAIL@example.com",
-    whatsapp: "229XXXXXXXX", // Indicatif pays + numéro, sans + ni espaces
+    email: "vzoungla@gmail.com",
+    whatsapp: "2290148629944", // Indicatif pays + numéro, sans + ni espaces
   };
 
   // Afficher les coordonnées dans la section
